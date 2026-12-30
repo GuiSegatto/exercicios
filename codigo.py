@@ -18,3 +18,47 @@ Cada linha foi escrita e pensando por um humano.
 
 # Jogo de adivinhação.
 
+# Módulos Importados
+import random
+
+# Configuração inicial
+player_max_life = 7
+current_damage = 0
+show_sorted_number = False
+
+## Usa módulo random para sortear um numero entre 1 e 100 (transformar em true ou false dps)
+sorted_number = random.randint(1,100)
+
+
+def guess_a_number():
+    guessed_number = int(input('Chute um número:  '))
+    return guessed_number
+
+def check_show_sorted_number():
+    if show_sorted_number == True:
+        print(' ')
+        print(f'>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> O numero é {sorted_number} <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<')
+        print(' ')
+    else:
+        print('Jogo da Adivinhação')
+
+# chama a função para ver se podemos ou não mostrar o número inicial
+check_show_sorted_number()
+
+# Loop que cria a gameplay
+while player_max_life > current_damage:
+    guessed_number = int(guess_a_number())
+    print(f'Você chutou {guessed_number}')
+
+    if guessed_number > sorted_number:
+        print('O número que você chutou é maior que o numero que eu pensei')
+        current_damage += 1
+    elif guessed_number < sorted_number:
+        print('O número que você chutou é menor que o numero que eu pensei')
+        current_damage += 1
+    else:
+        print('Parabéns, você acertou')
+        break
+    if player_max_life == current_damage:
+        print('Você perdeu.')
+        break

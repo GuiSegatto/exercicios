@@ -72,7 +72,7 @@ def game_start():
             break
 
         if player_max_life == attempts:
-            print('Você perdeu.')
+            print(f'Você perdeu. O numero secreto era: {sorted_number}')
             play_again()
             break
 

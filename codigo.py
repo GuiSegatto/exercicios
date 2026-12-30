@@ -23,8 +23,8 @@ import random
 
 # Configuração inicial
 player_max_life = 7
-current_damage = 0
-show_sorted_number = False
+attempts = 0
+show_sorted_number = True
 
 ## Usa módulo random para sortear um numero entre 1 e 100 (transformar em true ou false dps)
 sorted_number = random.randint(1,100)
@@ -43,7 +43,7 @@ def check_show_sorted_number():
     if show_sorted_number == True:
         print(' ')
         print(f'>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> O numero é {sorted_number} <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<')
-        print(' ')
+        print('Desative essa opção no código')
     else:
         print('Jogo da Adivinhação')
 
@@ -51,19 +51,19 @@ def check_show_sorted_number():
 check_show_sorted_number()
 
 # Loop que cria a gameplay
-while player_max_life > current_damage:
+while player_max_life > attempts:
     guessed_number = int(guess_a_number())
     print(f'Você chutou {guessed_number}')
 
     if guessed_number > sorted_number:
         print('O número que você chutou é maior que o numero que eu pensei')
-        current_damage += 1
+        attempts += 1
     elif guessed_number < sorted_number:
         print('O número que você chutou é menor que o numero que eu pensei')
-        current_damage += 1
+        attempts += 1
     else:
-        print('Parabéns, você acertou')
+        print(f'Parabéns, você venceu em {attempts + 1} tentativas')
         break
-    if player_max_life == current_damage:
+    if player_max_life == attempts:
         print('Você perdeu.')
         break

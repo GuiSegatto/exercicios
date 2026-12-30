@@ -6,7 +6,9 @@ Repositório de exercícios de programação, organizados por linguagem e por de
 
 | Pasta | Linguagem | Descrição |
 | --- | --- | --- |
-| [`jogo-adivinhacao/`](jogo-adivinhacao/) | Python | Jogo de terminal: adivinhe um número de 1 a 100 em até 7 tentativas. |
+| [`python/jogo-adivinhacao/`](python/jogo-adivinhacao/) | Python | Jogo de terminal: adivinhe um número de 1 a 100 em até 7 tentativas. |
+
+Ideias de próximos desafios de Python: [`python/ideias.md`](python/ideias.md).
 
 ## jogo-adivinhacao (Python)
 
@@ -18,4 +20,4 @@ Repositório de exercícios de programação, organizados por linguagem e por de
   ```
 
 - **O que pratiquei:** `random`, variáveis, funções com `def`/`return`, `while`, `if/elif/else`, validação de entrada com `isdecimal()` e contador de tentativas.
-- **Enunciado:** [`jogo-adivinhacao/desafio.md`](jogo-adivinhacao/desafio.md)
+- **Enunciado:** [`python/jogo-adivinhacao/desafio.md`](python/jogo-adivinhacao/desafio.md)

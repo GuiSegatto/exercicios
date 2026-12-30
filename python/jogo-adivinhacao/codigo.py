@@ -1,5 +1,6 @@
-'''
-O jogo pronto precisa fazer isso
+'''OBJETIVO:
+
+O jogo pronto precisa fazer isso:
 
 - Sortear um número inteiro de 1 a 100 sem mostrá-lo.
 - Dar ao jogador até 7 tentativas.
@@ -10,13 +11,11 @@ O jogo pronto precisa fazer isso
 - Nunca mostrar o número secreto antes da hora.
 '''
 
-'''
-Não foi usado IA.
-Não foi usado quick suggestion ou autocomplete de código.
-Cada linha foi escrita e pensando por um humano.
-'''
+
 
 # Jogo de adivinhação.
+'''!!!!!!!! Observação:
+ Esse desafio não foi realizado pensando em boas praticas, apenas iniciei, li um pouco da sintaxe e iniciei.'''
 
 # Módulos Importados
 import random

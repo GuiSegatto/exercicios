@@ -22,13 +22,14 @@ Cada linha foi escrita e pensando por um humano.
 import random
 
 # Configuração inicial
-player_max_life = 7
-attempts = 0
 show_sorted_number = True
 
-## Usa módulo random para sortear um numero entre 1 e 100 (transformar em true ou false dps)
-sorted_number = random.randint(1,100)
 
+## Usa módulo random para sortear um numero entre 1 e 100 (transformar em true ou false dps)
+
+def randomize_a_number():
+    sorted_number = random.randint(1,100)
+    return sorted_number
 
 def guess_a_number():
     guessed_number = input('Chute um número:  ')
@@ -37,33 +38,42 @@ def guess_a_number():
         print('ERRO: Digite um número inteiro!!!!')
         guessed_number = input('Chute um número:  ')
     return guessed_number
-        
 
-def check_show_sorted_number():
-    if show_sorted_number == True:
-        print(' ')
-        print(f'>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> O numero é {sorted_number} <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<')
-        print('Desative essa opção no código')
+def play_again():
+    player_wants = input('Quer Jogar de novo? S = Sim [] N = Não:   ')
+    if player_wants == 'N':
+        return
+    elif player_wants == 'S':
+        game_start()
     else:
-        print('Jogo da Adivinhação')
+        print('ERRO: Digite apenas S ou N')
+        play_again()
 
-# chama a função para ver se podemos ou não mostrar o número inicial
-check_show_sorted_number()
 
 # Loop que cria a gameplay
-while player_max_life > attempts:
-    guessed_number = int(guess_a_number())
-    print(f'Você chutou {guessed_number}')
+def game_start():
+    sorted_number = randomize_a_number()
+    attempts = 0
+    player_max_life = 7
 
-    if guessed_number > sorted_number:
-        print('O número que você chutou é maior que o numero que eu pensei')
-        attempts += 1
-    elif guessed_number < sorted_number:
-        print('O número que você chutou é menor que o numero que eu pensei')
-        attempts += 1
-    else:
-        print(f'Parabéns, você venceu em {attempts + 1} tentativas')
-        break
-    if player_max_life == attempts:
-        print('Você perdeu.')
-        break
+    while player_max_life > attempts:
+        guessed_number = int(guess_a_number())
+        print(f'Você chutou {guessed_number}')
+
+        if guessed_number > sorted_number:
+            print('O número que você chutou é maior que o numero que eu pensei')
+            attempts += 1
+        elif guessed_number < sorted_number:
+            print('O número que você chutou é menor que o numero que eu pensei')
+            attempts += 1
+        else:
+            print(f'Parabéns, você venceu em {attempts + 1} tentativas')
+            play_again()
+            break
+
+        if player_max_life == attempts:
+            print('Você perdeu.')
+            play_again()
+            break
+
+game_start()

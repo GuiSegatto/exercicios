@@ -31,8 +31,13 @@ sorted_number = random.randint(1,100)
 
 
 def guess_a_number():
-    guessed_number = int(input('Chute um número:  '))
+    guessed_number = input('Chute um número:  ')
+    
+    while guessed_number.isdecimal() == False:
+        print('ERRO: Digite um número inteiro!!!!')
+        guessed_number = input('Chute um número:  ')
     return guessed_number
+        
 
 def check_show_sorted_number():
     if show_sorted_number == True:
